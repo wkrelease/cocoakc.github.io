@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>道生一 · 慢下来，回到一念清明</title>
+<meta name="description" content="道生一：一个帮助你慢下来、看清楚、少一点内耗的东方哲学 App。在线体验水墨呼吸静心，生成《道德经》每日一念分享卡。">
+<meta property="og:title" content="道生一 · 水墨呼吸与每日一念">
+<meta property="og:description" content="跟着墨圈呼吸一分钟，再带走一句《道德经》。">
+<meta name="theme-color" content="#F3EEE3">
+<style>
+:root{
+  --paper:#F3EEE3; --paper-2:#EAE3D4; --ink:#1F1E1B; --ink-2:#4A4842; --ink-3:#8A867C;
+  --dai:#3F5652; --dai-soft:rgba(63,86,82,.14); --zhu:#B23A2C; --rule:rgba(31,30,27,.14);
+  --wash:31,30,27; --btn-bg:#1F1E1B; --btn-fg:#F3EEE3;
+  --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","Noto Serif CJK SC","Hiragino Mincho ProN","Yu Mincho","YuMincho",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+}
+html[data-theme="ink"]{
+  --paper:#141A19; --paper-2:#1B2322; --ink:#E8E3D7; --ink-2:#BDB7AA; --ink-3:#7F8A86;
+  --dai:#8FB0A8; --dai-soft:rgba(143,176,168,.14); --zhu:#D0533F; --rule:rgba(232,227,215,.14);
+  --wash:232,227,215; --btn-bg:#E8E3D7; --btn-fg:#141A19;
+}
+html[lang="ja"]{ --serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Songti SC","Noto Serif CJK JP",Georgia,serif; }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.7;
+  transition:background .5s ease,color .5s ease;
+  background-image:radial-gradient(rgba(var(--wash),.035) 1px,transparent 1px);background-size:3px 3px}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap;padding:8px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.seal{width:34px;height:34px;border:1.5px solid var(--zhu);color:var(--zhu);display:grid;place-items:center;
+  font-family:var(--serif);font-size:18px;line-height:1;border-radius:3px}
+.brand b{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:.18em}
+nav.links{display:flex;gap:22px;font-size:14px;color:var(--ink-2)}
+nav.links a{text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+nav.links a:hover{border-color:var(--ink-2)}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{all:unset;cursor:pointer;font-size:13px;padding:5px 12px;border-radius:999px;color:var(--ink-2);transition:all .25s}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg button:focus-visible,.btn:focus-visible{outline:2px solid var(--dai);outline-offset:2px}
+.icon-btn{all:unset;cursor:pointer;width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:50%;
+  font-family:var(--serif);font-size:15px;color:var(--ink)}
+.hero{padding-top:96px;padding-bottom:72px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.kicker{font-size:13px;letter-spacing:.28em;color:var(--dai);text-transform:uppercase}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(36px,5.2vw,64px);line-height:1.22;margin:18px 0 22px;letter-spacing:.04em}
+h1 em{font-style:normal;color:var(--zhu)}
+.lead{font-size:17px;color:var(--ink-2);max-width:34em}
+.ctas{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;font-size:15px;
+  border:1px solid var(--ink);transition:transform .2s,background .25s,color .25s;text-decoration:none}
+.btn:hover{transform:translateY(-1px)}
+.btn.solid{background:var(--btn-bg);color:var(--btn-fg)}
+.btn.ghost{color:var(--ink)}
+.btn.small{padding:8px 16px;font-size:14px}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.hero-quote{font-family:var(--serif);writing-mode:vertical-rl;font-size:clamp(26px,3vw,38px);letter-spacing:.32em;line-height:2.1;
+  justify-self:center;color:var(--ink);position:relative;padding:12px 0;min-height:360px}
+.hero-quote small{display:block;font-size:14px;color:var(--ink-3);letter-spacing:.2em;margin-top:18px}
+.hero-quote .dot{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--zhu);top:0;right:-14px}
+section.block{padding:80px 0;border-top:1px solid var(--rule)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(26px,3.2vw,38px);letter-spacing:.06em;margin:6px 0 0}
+.sub{color:var(--ink-2);max-width:36em;margin:10px 0 0}
+.breathe{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.stage{position:relative;aspect-ratio:1/1;width:100%;max-width:520px;justify-self:center}
+#breathCanvas{width:100%;height:100%;display:block}
+.phase{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;text-align:center}
+.phase .w{font-family:var(--serif);font-size:clamp(28px,4vw,42px);letter-spacing:.3em;padding-left:.3em}
+.phase .n{font-size:14px;color:var(--ink-3);letter-spacing:.2em;margin-top:6px;font-variant-numeric:tabular-nums}
+.panel h3{font-family:var(--serif);font-weight:500;font-size:18px;margin:0 0 12px;letter-spacing:.08em}
+.rhythms{display:grid;gap:10px;margin-bottom:26px}
+.rh{all:unset;cursor:pointer;border:1px solid var(--rule);border-radius:14px;padding:14px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center;transition:border-color .25s,background .25s}
+.rh:hover{border-color:var(--ink-3)}
+.rh[aria-pressed="true"]{border-color:var(--ink);background:var(--dai-soft)}
+.rh b{font-family:var(--serif);font-weight:500;font-size:16px;letter-spacing:.06em}
+.rh span{font-size:13px;color:var(--ink-3)}
+.rh i{font-style:normal;font-variant-numeric:tabular-nums;font-size:14px;color:var(--dai);white-space:nowrap}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:28px;border-top:1px solid var(--rule)}
+.stat{padding:16px 0 0}
+.stat+.stat{padding-left:16px;border-left:1px solid var(--rule)}
+.stat .v{font-family:var(--serif);font-size:28px;font-variant-numeric:tabular-nums}
+.stat .l{font-size:12px;color:var(--ink-3);letter-spacing:.12em}
+.studio{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.card-wrap{position:relative;justify-self:center;width:100%;max-width:440px}
+#cardCanvas{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 1px 0 var(--rule),0 18px 40px -24px rgba(0,0,0,.35)}
+.qmeta{font-size:13px;color:var(--ink-3);letter-spacing:.14em}
+.qtext{font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);line-height:1.6;letter-spacing:.06em;margin:10px 0 14px}
+.qtrans{color:var(--ink-2);font-size:16px;margin:0 0 6px}
+.qtrans.alt{color:var(--ink-3);font-size:14px}
+.ctrl-group{margin-top:26px}
+.ctrl-label{font-size:12px;letter-spacing:.16em;color:var(--ink-3);margin-bottom:8px}
+.papers{display:flex;gap:10px;flex-wrap:wrap}
+.pp{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;border:1px solid var(--rule);border-radius:999px;padding:6px 14px 6px 6px;font-size:14px}
+.pp[aria-pressed="true"]{border-color:var(--ink)}
+.pp .sw{width:24px;height:24px;border-radius:50%;border:1px solid var(--rule)}
+.toast{margin-top:22px;border:1px solid var(--rule);border-radius:14px;padding:16px 18px;display:none;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--dai-soft)}
+.toast.show{display:flex;animation:rise .5s ease}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tag{border:1px solid var(--rule);border-radius:999px;padding:7px 16px;font-family:var(--serif);font-size:15px;letter-spacing:.08em}
+.tag:first-child{border-color:var(--zhu);color:var(--zhu)}
+.final{text-align:center;padding:110px 0 90px;border-top:1px solid var(--rule)}
+.final h2{font-size:clamp(28px,3.6vw,44px)}
+.final .ctas{justify-content:center}
+footer{border-top:1px solid var(--rule);padding:28px 0 40px;font-size:13px;color:var(--ink-3)}
+footer .row{justify-content:space-between}
+@media (max-width:860px){
+  .wrap{padding:0 20px}
+  nav.links{display:none}
+  .hero{grid-template-columns:1fr;padding-top:56px;padding-bottom:40px;gap:24px}
+  .hero-quote{writing-mode:horizontal-tb;min-height:0;font-size:22px;letter-spacing:.18em;justify-self:start;line-height:1.8;padding-left:16px;border-left:2px solid var(--zhu)}
+  .hero-quote .dot{display:none}
+  .breathe,.studio,.features{grid-template-columns:1fr;gap:28px}
+  section.block{padding:56px 0}
+  .stage{max-width:380px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="道生一"><span class="seal">道</span><b data-i18n="brand">道生一</b></a>
+    <nav class="links">
+      <a href="#breathe" data-i18n="nav_breathe">呼吸静心</a>
+      <a href="#studio" data-i18n="nav_card">每日一念</a>
+      <a href="#app" data-i18n="nav_app">关于 App</a>
+    </nav>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Language" id="langSeg">
+        <button data-lang="zh" aria-pressed="true">中文</button>
+        <button data-lang="ja" aria-pressed="false">日本語</button>
+        <button data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="icon-btn" id="themeBtn" aria-label="Theme">墨</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <div class="kicker" data-i18n="hero_kicker">东方哲学 · 静心 · 每日一念</div>
+      <h1 data-i18n-html="hero_title">慢下来，<br>回到<em>一念清明</em>。</h1>
+      <p class="lead" data-i18n="hero_sub">道生一，是一个帮助你慢下来、看清楚、少一点内耗的东方哲学 App。先在这里跟着墨圈呼吸一分钟，再带走一句《道德经》。</p>
+      <div class="ctas">
+        <a class="btn solid" href="#breathe" data-i18n="cta_try">开始一分钟呼吸</a>
+        <a class="btn ghost store-link" href="https://apps.apple.com/app/id6786669336" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.9-4.2zM13.9 5.3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.5-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.4z"/></svg><span data-i18n="cta_store">App Store 免费下载</span></a>
+      </div>
+    </div>
+    <div class="hero-quote" aria-hidden="true"><span class="dot"></span>道生一，一生二，<br>二生三，三生万物。<small data-i18n="hero_cite">《道德经》第四十二章</small></div>
+  </div>
+
+  <section class="block" id="breathe">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker" data-i18n="breathe_kicker">01 · 水墨呼吸</div>
+          <h2 data-i18n="breathe_title">跟着墨圈，呼吸一分钟</h2>
+          <p class="sub" data-i18n="breathe_sub">墨圈晕开时吸气，停住时屏息，收拢时呼气。不用做对，只要跟上。</p>
+        </div>
+      </div>
+      <div class="breathe">
+        <div class="stage">
+          <canvas id="breathCanvas" aria-label="Breathing animation"></canvas>
+          <div class="phase" aria-live="polite"><div><div class="w" id="phaseWord">静</div><div class="n" id="phaseNum">—</div></div></div>
+        </div>
+        <div class="panel">
+          <h3 data-i18n="rhythm">选择节律</h3>
+          <div class="rhythms" id="rhythms">
+            <button class="rh" data-rh="balance" aria-pressed="true"><div><b data-i18n="rh_balance">平衡呼吸</b><br><span data-i18n="rh_balance_d">日常减压，心绪回到中间</span></div><i>4 · 4 · 4</i></button>
+            <button class="rh" data-rh="sleep" aria-pressed="false"><div><b data-i18n="rh_sleep">深沉安眠</b><br><span data-i18n="rh_sleep_d">睡前放松，呼气更长</span></div><i>4 · 7 · 8</i></button>
+            <button class="rh" data-rh="dao" aria-pressed="false"><div><b data-i18n="rh_dao">道家吐纳</b><br><span data-i18n="rh_dao_d">吐故纳新，绵长而匀</span></div><i>5 · 2 · 7</i></button>
+          </div>
+          <div class="row">
+            <button class="btn solid small" id="startBtn" data-i18n="start">开始</button>
+            <button class="btn ghost small" id="resetBtn" data-i18n="reset">重来</button>
+            <button class="btn ghost small" id="soundBtn" aria-pressed="false"><span data-i18n="sound_off">声音：关</span></button>
+          </div>
+          <div class="stats">
+            <div class="stat"><div class="v" id="statTime">00:00</div><div class="l" data-i18n="stat_time">本次时长</div></div>
+            <div class="stat"><div class="v" id="statRounds">0</div><div class="l" data-i18n="stat_rounds">完成轮次</div></div>
+            <div class="stat"><div class="v" id="statTotal">0</div><div class="l" data-i18n="stat_total">累计轮次</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="studio">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker" data-i18n="card_kicker">02 · 每日一念</div>
+          <h2 data-i18n="card_title">今天，读一句就够了</h2>
+          <p class="sub" data-i18n="card_sub">按日期同步的「今日一念」，所有人今天读到的是同一句。选一张纸，导出高清卡片，发给需要它的人。</p>
+        </div>
+      </div>
+      <div class="studio">
+        <div class="card-wrap"><canvas id="cardCanvas" width="1080" height="1350" aria-label="Daily thought card"></canvas></div>
+        <div>
+          <div class="qmeta" id="qMeta">—</div>
+          <div class="qtext" id="qText">—</div>
+          <p class="qtrans" id="qTrans">—</p>
+          <p class="qtrans alt" id="qAlt"></p>
+          <div class="row" style="margin-top:18px">
+            <button class="btn ghost small" id="todayBtn" data-i18n="today">今日一念</button>
+            <button class="btn ghost small" id="shuffleBtn" data-i18n="shuffle">换一念</button>
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label" data-i18n="paper">纸张</div>
+            <div class="papers" id="papers">
+              <button class="pp" data-paper="xuan" aria-pressed="true"><span class="sw" style="background:#F4EFE4"></span><span data-i18n="paper_xuan">宣纸水墨</span></button>
+              <button class="pp" data-paper="night" aria-pressed="false"><span class="sw" style="background:#18302E"></span><span data-i18n="paper_night">深夜玄青</span></button>
+              <button class="pp" data-paper="wood" aria-pressed="false"><span class="sw" style="background:#E6D5B8"></span><span data-i18n="paper_wood">暖木和纸</span></button>
+            </div>
+          </div>
+          <div class="row" style="margin-top:26px">
+            <button class="btn solid" id="exportBtn" data-i18n="export">导出高清 PNG</button>
+          </div>
+          <div class="toast" id="toast">
+            <div><b data-i18n="exported_title">卡片已保存。</b> <span data-i18n="exported_sub">想每天收到一句？在 App 里打开「每日一念」。</span></div>
+            <a class="btn solid small store-link" href="https://apps.apple.com/app/id6786669336" target="_blank" rel="noopener" data-i18n="get_app">获取 App</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="app">
+    <div class="wrap features">
+      <div>
+        <div class="kicker" data-i18n="app_kicker">03 · 关于 App</div>
+        <h2 data-i18n="app_title">不是让你逃避世界</h2>
+        <p class="sub" data-i18n="app_sub">而是让你在纷乱里，重新回到一念清明。读一段《道德经》，做一次简短静心，记录当下心境，也可以把生活里的看见写下来。</p>
+      </div>
+      <div>
+        <div class="tags" id="tags"></div>
+        <p class="sub" style="margin-top:22px;font-size:14px" data-i18n="privacy">开发者在 App Store 隐私标签中声明：此 App 不收集任何数据。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <div class="kicker" data-i18n="final_kicker">道生一 · iPhone</div>
+      <h2 data-i18n="final_title">把这份安静带走</h2>
+      <p class="sub" style="margin:12px auto 0" data-i18n="final_sub">每日一念、修身静心、经典轻读，都在口袋里。</p>
+      <div class="ctas">
+        <a class="btn solid store-link" href="https://apps.apple.com/app/id6786669336" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.9-4.2zM13.9 5.3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.5-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.4z"/></svg><span data-i18n="cta_store">App Store 免费下载</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>© 2026 道生一 · <span data-i18n="footer_line">空山藏旧月，沧海寄余生。</span></span>
+    <span><a href="https://x.com/cocoakca" target="_blank" rel="noopener">X @cocoakca</a> · <a class="store-link" href="https://apps.apple.com/app/id6786669336" target="_blank" rel="noopener">App Store</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var STORE = "https://apps.apple.com/app/id6786669336";
+
+var I18N = {
+ zh:{brand:"道生一",nav_breathe:"呼吸静心",nav_card:"每日一念",nav_app:"关于 App",
+  hero_kicker:"东方哲学 · 静心 · 每日一念",hero_title:"慢下来，<br>回到<em>一念清明</em>。",
+  hero_sub:"道生一，是一个帮助你慢下来、看清楚、少一点内耗的东方哲学 App。先在这里跟着墨圈呼吸一分钟，再带走一句《道德经》。",
+  cta_try:"开始一分钟呼吸",cta_store:"App Store 免费下载",hero_cite:"《道德经》第四十二章",
+  breathe_kicker:"01 · 水墨呼吸",breathe_title:"跟着墨圈，呼吸一分钟",breathe_sub:"墨圈晕开时吸气，停住时屏息，收拢时呼气。不用做对，只要跟上。",
+  rhythm:"选择节律",rh_balance:"平衡呼吸",rh_balance_d:"日常减压，心绪回到中间",rh_sleep:"深沉安眠",rh_sleep_d:"睡前放松，呼气更长",rh_dao:"道家吐纳",rh_dao_d:"吐故纳新，绵长而匀",
+  start:"开始",pause:"暂停",resume:"继续",reset:"重来",sound_on:"声音：开",sound_off:"声音：关",
+  ready:"静",ready_n:"点「开始」",inhale:"吸",hold:"止",exhale:"呼",
+  stat_time:"本次时长",stat_rounds:"完成轮次",stat_total:"累计轮次",
+  card_kicker:"02 · 每日一念",card_title:"今天，读一句就够了",card_sub:"按日期同步的「今日一念」，所有人今天读到的是同一句。选一张纸，导出高清卡片，发给需要它的人。",
+  today:"今日一念",shuffle:"换一念",paper:"纸张",paper_xuan:"宣纸水墨",paper_night:"深夜玄青",paper_wood:"暖木和纸",
+  export:"导出高清 PNG",exported_title:"卡片已保存。",exported_sub:"想每天收到一句？在 App 里打开「每日一念」。",get_app:"获取 App",
+  card_head:"今日一念",card_head_r:"一念",card_foot:"App Store 搜索「道生一」",trans_label:"白话",
+  app_kicker:"03 · 关于 App",app_title:"不是让你逃避世界",app_sub:"而是让你在纷乱里，重新回到一念清明。读一段《道德经》，做一次简短静心，记录当下心境，也可以把生活里的看见写下来。",
+  privacy:"开发者在 App Store 隐私标签中声明：此 App 不收集任何数据。",
+  final_kicker:"道生一 · iPhone",final_title:"把这份安静带走",final_sub:"每日一念、修身静心、经典轻读，都在口袋里。",
+  footer_line:"空山藏旧月，沧海寄余生。",theme_to_ink:"墨",theme_to_paper:"纸",
+  features:["每日一念","此刻所困","修身静心","经典轻读","今日观物","道友所见","AI 灵玉"]},
+ ja:{brand:"道生一",nav_breathe:"呼吸瞑想",nav_card:"今日の一念",nav_app:"アプリについて",
+  hero_kicker:"東洋哲学 · 瞑想 · 今日の一念",hero_title:"ゆっくりと、<br><em>澄んだ一念</em>へ。",
+  hero_sub:"道生一は、立ち止まり、物事をはっきり見つめ、心のすり減りを少しだけ減らすための東洋哲学アプリです。まずは墨の輪と一緒に一分間呼吸し、『老子道徳経』の一句を持ち帰ってください。",
+  cta_try:"一分間の呼吸をはじめる",cta_store:"App Storeで無料ダウンロード",hero_cite:"『道徳経』第四十二章",
+  breathe_kicker:"01 · 墨の呼吸",breathe_title:"墨の輪にあわせて、一分間",breathe_sub:"輪が広がるときに吸い、止まるときに息をとめ、縮むときに吐く。正しくなくていい、ついていくだけで。",
+  rhythm:"リズムを選ぶ",rh_balance:"バランス呼吸",rh_balance_d:"日々のストレスをほどき、心を真ん中へ",rh_sleep:"深い眠り",rh_sleep_d:"眠る前に。吐く息を長く",rh_dao:"道家の吐納",rh_dao_d:"古きを吐き新しきを納れる、長く均しく",
+  start:"はじめる",pause:"一時停止",resume:"再開",reset:"やり直す",sound_on:"音：オン",sound_off:"音：オフ",
+  ready:"静",ready_n:"「はじめる」を押す",inhale:"吸う",hold:"止める",exhale:"吐く",
+  stat_time:"今回の時間",stat_rounds:"完了した回数",stat_total:"累計回数",
+  card_kicker:"02 · 今日の一念",card_title:"今日は、一句だけで足りる",card_sub:"日付で同期する「今日の一念」。今日は誰もが同じ一句を読みます。紙を選んで高画質カードを書き出し、必要な人へ届けましょう。",
+  today:"今日の一念",shuffle:"別の一句",paper:"紙",paper_xuan:"宣紙と水墨",paper_night:"深夜の玄青",paper_wood:"木と和紙",
+  export:"高画質PNGで保存",exported_title:"カードを保存しました。",exported_sub:"毎日一句を受け取りたいなら、アプリの「今日の一念」へ。",get_app:"アプリを入手",
+  card_head:"今日の一念",card_head_r:"一念",card_foot:"App Storeで「道生一」を検索",trans_label:"訳",
+  app_kicker:"03 · アプリについて",app_title:"世界から逃げるためではなく",app_sub:"喧騒のなかで、もう一度澄んだ一念へ戻るために。『道徳経』を一節読み、短い瞑想をし、いまの心をそっと記録する。暮らしの中で見えたものを書き留めることもできます。",
+  privacy:"App Storeのプライバシーラベルで、開発者は「データを収集しない」と表明しています。",
+  final_kicker:"道生一 · iPhone",final_title:"この静けさを、持ち帰る",final_sub:"今日の一念、瞑想、古典の小さな読書を、ポケットに。",
+  footer_line:"空山に旧き月を蔵し、滄海に余生を寄す。",theme_to_ink:"墨",theme_to_paper:"紙",
+  features:["今日の一念","いま困っていること","修身と瞑想","古典を軽く読む","今日の観察","道友の見たもの","AI 霊玉"]},
+ en:{brand:"Dao Sheng Yi",nav_breathe:"Breathe",nav_card:"Daily Thought",nav_app:"The App",
+  hero_kicker:"Eastern philosophy · Stillness · One line a day",hero_title:"Slow down.<br>Return to <em>one clear thought</em>.",
+  hero_sub:"道生一 (Dao Sheng Yi) is an Eastern-philosophy app that helps you slow down, see clearly, and spend less energy fighting yourself. Breathe with the ink circle for a minute, then take one line of the Tao Te Ching with you.",
+  cta_try:"Start a one-minute breath",cta_store:"Download free on the App Store",hero_cite:"Tao Te Ching, Chapter 42",
+  breathe_kicker:"01 · Ink Breathing",breathe_title:"Breathe with the ink, for one minute",breathe_sub:"Inhale as the ink spreads, hold as it rests, exhale as it gathers. You don't have to get it right — just follow.",
+  rhythm:"Choose a rhythm",rh_balance:"Balanced Breath",rh_balance_d:"Everyday calm, back to the center",rh_sleep:"Deep Sleep",rh_sleep_d:"Before bed, with a longer exhale",rh_dao:"Taoist Breathing",rh_dao_d:"Release the old, take in the new — long and even",
+  start:"Start",pause:"Pause",resume:"Resume",reset:"Reset",sound_on:"Sound: on",sound_off:"Sound: off",
+  ready:"Still",ready_n:"Press Start",inhale:"Inhale",hold:"Hold",exhale:"Exhale",
+  stat_time:"This session",stat_rounds:"Rounds done",stat_total:"All-time rounds",
+  card_kicker:"02 · Daily Thought",card_title:"Today, one line is enough",card_sub:"Today's thought is synced by date, so everyone reads the same line today. Pick a paper, export a high-res card, and send it to someone who needs it.",
+  today:"Today's thought",shuffle:"Another line",paper:"Paper",paper_xuan:"Rice paper & ink",paper_night:"Midnight teal",paper_wood:"Warm wood washi",
+  export:"Export HD PNG",exported_title:"Card saved.",exported_sub:"Want one line every day? Open Daily Thought in the app.",get_app:"Get the app",
+  card_head:"Today's Thought",card_head_r:"一念",card_foot:"Search 道生一 on the App Store",trans_label:"EN",
+  app_kicker:"03 · The App",app_title:"Not an escape from the world",app_sub:"A way back to one clear thought in the middle of the noise. Read a passage of the Tao Te Ching, take a short moment of stillness, note how you feel, or write down what you noticed today.",
+  privacy:"In its App Store privacy label, the developer states that this app collects no data.",
+  final_kicker:"道生一 · iPhone",final_title:"Take this stillness with you",final_sub:"Daily thoughts, stillness practice and light classic reading — in your pocket.",
+  footer_line:"An empty mountain keeps the old moon; the wide sea holds the rest of my days.",theme_to_ink:"Ink",theme_to_paper:"Paper",
+  features:["Daily Thought","What Troubles Me Now","Stillness","Light Classics","Today's Observation","Fellow Travelers","AI Spirit Jade"]}
+};
+
+var Q = [
+ {n:1,c:"一",zh:"道可道，非常道；名可名，非常名。",bh:"能说清楚的道，就不是那个恒常的道；能叫出名字的，也不是它永恒的名。",ja:"言葉で語れる道は、永遠の道ではない。名づけられる名は、永遠の名ではない。",en:"The Tao that can be spoken is not the eternal Tao; the name that can be named is not the eternal name."},
+ {n:8,c:"八",zh:"上善若水。水善利万物而不争。",bh:"最好的善像水一样：滋养万物，却从不争抢。",ja:"最上の善は水のようなもの。水は万物をうるおし、争うことがない。",en:"The highest good is like water. Water nourishes all things and does not compete."},
+ {n:16,c:"十六",zh:"致虚极，守静笃。",bh:"把心放空到极处，安守住那份深深的宁静。",ja:"心を極みまで空にし、静けさを深く守る。",en:"Empty yourself completely; hold fast to deep stillness."},
+ {n:24,c:"二十四",zh:"企者不立，跨者不行。",bh:"踮着脚站不稳，跨大步走不远。急于求成，反而到不了。",ja:"つま先立ちでは長く立てず、大股では遠くへ行けない。",en:"On tiptoe, you cannot stand firm; with giant strides, you cannot go far."},
+ {n:33,c:"三十三",zh:"知人者智，自知者明。胜人者有力，自胜者强。",bh:"看懂别人是聪明，看清自己才是明白；赢了别人是有力，赢了自己才是真强。",ja:"人を知る者は智、自らを知る者は明。人に勝つ者は力あり、自らに勝つ者は強し。",en:"Knowing others is wisdom; knowing yourself is clarity. Mastering others is strength; mastering yourself is true power."},
+ {n:42,c:"四十二",zh:"道生一，一生二，二生三，三生万物。",bh:"一切从道生出：由一到二，由二到三，再化生出万物。",ja:"道は一を生み、一は二を生み、二は三を生み、三は万物を生む。",en:"The Tao gives birth to One, One to Two, Two to Three, and Three to the ten thousand things."},
+ {n:44,c:"四十四",zh:"知足不辱，知止不殆，可以长久。",bh:"知道满足就不会受辱，懂得适可而止就不会陷入危险，这样才能长久。",ja:"足るを知れば辱められず、止まるを知れば危うからず。それで長く久しくいられる。",en:"Know contentment and you avoid disgrace; know when to stop and you avoid danger. This is how you endure."},
+ {n:48,c:"四十八",zh:"为学日益，为道日损。损之又损，以至于无为。",bh:"求学是每天往里加，修道是每天往外减；减了又减，直到不再刻意。",ja:"学問は日々に増し、道は日々に減らす。減らしてまた減らし、無為に至る。",en:"In learning, something is added every day; in the Tao, something is let go every day, until nothing is forced."},
+ {n:58,c:"五十八",zh:"祸兮，福之所倚；福兮，祸之所伏。",bh:"灾祸里藏着福气，福气里也伏着灾祸。先别急着给眼前下结论。",ja:"禍は福の寄りそうところ、福は禍の伏すところ。",en:"Misfortune is what fortune leans on; fortune is where misfortune hides."},
+ {n:63,c:"六十三",zh:"天下难事，必作于易；天下大事，必作于细。",bh:"再难的事，都从容易处做起；再大的事，都从细微处开始。",ja:"天下の難事は必ず易きより起こり、天下の大事は必ず細かきより起こる。",en:"The hard things of the world begin with what is easy; the great things begin with what is small."},
+ {n:64,c:"六十四",zh:"合抱之木，生于毫末；千里之行，始于足下。",bh:"合抱的大树，从细芽长起；千里的远行，从脚下这一步开始。",ja:"一抱えの大木も小さな芽から育ち、千里の道も足もとの一歩から始まる。",en:"A tree too big to embrace grows from a tiny sprout; a journey of a thousand miles begins beneath your feet."},
+ {n:78,c:"七十八",zh:"天下莫柔弱于水，而攻坚强者莫之能胜。",bh:"天下没有比水更柔弱的，可攻坚克强，什么也胜不过它。",ja:"天下に水より柔らかく弱いものはない。だが堅く強いものを攻めるのに、水に勝るものはない。",en:"Nothing in the world is softer than water, yet nothing surpasses it in overcoming the hard and strong."}
+];
+
+var RHYTHMS = {balance:[4,4,4],sleep:[4,7,8],dao:[5,2,7]};
+var PAPERS = {
+ xuan:{bg:"#F4EFE4",bg2:"#E9E1D0",ink:"#1E1D1B",sub:"#5E6B66",muted:"#8C877B",zhu:"#B23A2C",wash:"30,29,27",fiber:"rgba(80,70,50,0.06)"},
+ night:{bg:"#16201F",bg2:"#1F2E2D",ink:"#ECE6D9",sub:"#9DB3AC",muted:"#6F807B",zhu:"#C9483A",wash:"200,220,212",fiber:"rgba(220,230,225,0.035)"},
+ wood:{bg:"#E8D9BF",bg2:"#DCC8A6",ink:"#3A2A1C",sub:"#6E5A44",muted:"#937C62",zhu:"#A23B2A",wash:"70,45,20",fiber:"rgba(90,60,30,0.07)"}
+};
+
+var state = {lang:"zh",theme:"paper",rh:"balance",running:false,sound:false,paper:"xuan",qi:0,
+  phaseIdx:0,phaseStart:0,elapsed:0,lastTick:0,rounds:0,pausedAt:0};
+var LS = {get:function(k,d){try{var v=localStorage.getItem("dsy_"+k);return v===null?d:JSON.parse(v);}catch(e){return d;}},
+          set:function(k,v){try{localStorage.setItem("dsy_"+k,JSON.stringify(v));}catch(e){}}};
+var total = LS.get("total",0);
+
+function $(id){return document.getElementById(id);}
+function t(k){return (I18N[state.lang] && I18N[state.lang][k]!==undefined)?I18N[state.lang][k]:I18N.zh[k];}
+
+/* ---------- i18n ---------- */
+function applyLang(lang){
+  state.lang = lang; LS.set("lang",lang);
+  document.documentElement.lang = lang==="zh"?"zh-Hans":lang;
+  var nodes = document.querySelectorAll("[data-i18n]");
+  for (var i=0;i<nodes.length;i++){ var k=nodes[i].getAttribute("data-i18n"); if (typeof I18N[lang][k]==="string") nodes[i].textContent=I18N[lang][k]; }
+  var h = document.querySelectorAll("[data-i18n-html]");
+  for (var j=0;j<h.length;j++){ h[j].innerHTML = I18N[lang][h[j].getAttribute("data-i18n-html")]; }
+  var b = document.querySelectorAll("#langSeg button");
+  for (var m=0;m<b.length;m++) b[m].setAttribute("aria-pressed", b[m].getAttribute("data-lang")===lang?"true":"false");
+  var tags=$("tags"); tags.innerHTML="";
+  t("features").forEach(function(f){var s=document.createElement("span");s.className="tag";s.textContent=f;tags.appendChild(s);});
+  document.title = lang==="en" ? "道生一 · Slow down, return to one clear thought" : (lang==="ja" ? "道生一 · ゆっくりと、澄んだ一念へ" : "道生一 · 慢下来，回到一念清明");
+  syncButtons(); renderQuote(); updatePhaseText(); themeLabel();
+}
+function syncButtons(){
+  $("startBtn").textContent = state.running ? t("pause") : (state.elapsed>0 ? t("resume") : t("start"));
+  $("soundBtn").firstChild.textContent = state.sound ? t("sound_on") : t("sound_off");
+  $("soundBtn").setAttribute("aria-pressed", state.sound?"true":"false");
+}
+function themeLabel(){ $("themeBtn").textContent = state.theme==="paper" ? t("theme_to_ink") : t("theme_to_paper"); }
+
+/* ---------- theme ---------- */
+function applyTheme(th){
+  state.theme=th; LS.set("theme",th);
+  document.documentElement.setAttribute("data-theme",th);
+  var meta=document.querySelector('meta[name="theme-color"]'); if(meta) meta.setAttribute("content", th==="ink"?"#141A19":"#F3EEE3");
+  themeLabel(); readColors();
+}
+
+/* ---------- audio: Web Audio only ---------- */
+var actx=null;
+function ac(){ if(!actx){ var C=window.AudioContext||window.webkitAudioContext; if(!C) return null; actx=new C(); } if(actx.state==="suspended") actx.resume(); return actx; }
+function bowl(freq, gain){
+  var a=ac(); if(!a) return; var now=a.currentTime; var out=a.createGain(); out.gain.value=gain||0.18; out.connect(a.destination);
+  [[1,1,5.5],[2.71,0.45,3.6],[5.18,0.22,2.4],[8.4,0.08,1.4]].forEach(function(p){
+    var o=a.createOscillator(), g=a.createGain(); o.type="sine"; o.frequency.value=freq*p[0];
+    var lfo=a.createOscillator(), lg=a.createGain(); lfo.frequency.value=4+p[0]*.3; lg.gain.value=freq*p[0]*0.002; lfo.connect(lg); lg.connect(o.frequency);
+    g.gain.setValueAtTime(0.0001,now); g.gain.exponentialRampToValueAtTime(p[1],now+0.03); g.gain.exponentialRampToValueAtTime(0.0001,now+p[2]);
+    o.connect(g); g.connect(out); o.start(now); lfo.start(now); o.stop(now+p[2]+0.1); lfo.stop(now+p[2]+0.1);
+  });
+}
+function woodfish(){
+  var a=ac(); if(!a) return; var now=a.currentTime;
+  var o=a.createOscillator(), g=a.createGain(), f=a.createBiquadFilter();
+  o.type="triangle"; o.frequency.setValueAtTime(820,now); o.frequency.exponentialRampToValueAtTime(520,now+0.08);
+  f.type="bandpass"; f.frequency.value=900; f.Q.value=6;
+  g.gain.setValueAtTime(0.0001,now); g.gain.exponentialRampToValueAtTime(0.35,now+0.004); g.gain.exponentialRampToValueAtTime(0.0001,now+0.18);
+  o.connect(f); f.connect(g); g.connect(a.destination); o.start(now); o.stop(now+0.22);
+}
+function cue(phase){ if(!state.sound) return; if(phase===0) bowl(196,0.16); else if(phase===1) woodfish(); else bowl(147,0.12); }
+
+/* ---------- breathing ---------- */
+var bc=$("breathCanvas"), bctx=bc.getContext("2d"), colors={};
+function readColors(){ var cs=getComputedStyle(document.documentElement);
+  colors={ink:cs.getPropertyValue("--ink").trim(),dai:cs.getPropertyValue("--dai").trim(),zhu:cs.getPropertyValue("--zhu").trim(),wash:cs.getPropertyValue("--wash").trim(),rule:cs.getPropertyValue("--rule").trim(),paper:cs.getPropertyValue("--paper").trim()}; }
+function sizeCanvas(){ var r=bc.getBoundingClientRect(), d=Math.min(window.devicePixelRatio||1,2.5); bc.width=Math.max(1,Math.round(r.width*d)); bc.height=Math.max(1,Math.round(r.height*d)); }
+function ease(x){ return x<.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2; }
+var seeds=[]; for(var s=0;s<7;s++) seeds.push({a:Math.random()*Math.PI*2,r:.06+Math.random()*.1,sp:.15+Math.random()*.25,k:.55+Math.random()*.4});
+var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function phaseInfo(now){
+  var seq=RHYTHMS[state.rh], dur=seq[state.phaseIdx]*1000;
+  var p = state.running ? Math.min(1,(now-state.phaseStart)/dur) : (state.pausedP||0);
+  return {seq:seq,dur:dur,p:p};
+}
+function scaleFor(idx,p){ if(idx===0) return ease(p); if(idx===1) return 1; return 1-ease(p); }
+
+function draw(now){
+  var W=bc.width,H=bc.height,cx=W/2,cy=H/2,R=Math.min(W,H)/2;
+  bctx.clearRect(0,0,W,H);
+  var info=phaseInfo(now), sc = (state.running||state.elapsed>0) ? scaleFor(state.phaseIdx,info.p) : 0.35+0.04*Math.sin(now/1400);
+  var rad = R*(0.34+0.42*sc);
+  // soft ink wash
+  for(var i=0;i<seeds.length;i++){
+    var sd=seeds[i], ang=sd.a+(reduce?0:now/1000*sd.sp), off=R*sd.r*(0.6+sc*0.6);
+    var x=cx+Math.cos(ang)*off, y=cy+Math.sin(ang)*off, rr=rad*sd.k*1.15;
+    var g=bctx.createRadialGradient(x,y,rr*0.05,x,y,rr);
+    g.addColorStop(0,"rgba("+colors.wash+","+(0.10+0.05*sc)+")"); g.addColorStop(0.55,"rgba("+colors.wash+","+(0.05+0.03*sc)+")"); g.addColorStop(1,"rgba("+colors.wash+",0)");
+    bctx.fillStyle=g; bctx.beginPath(); bctx.arc(x,y,rr,0,Math.PI*2); bctx.fill();
+  }
+  // brush ring
+  bctx.save(); bctx.translate(cx,cy);
+  var rings=3; for(var k=0;k<rings;k++){
+    bctx.beginPath(); var steps=160, jitter=R*0.006*(k+1);
+    for(var j=0;j<=steps;j++){ var th=j/steps*Math.PI*2, n=Math.sin(th*5+k*2+now/2400)*jitter+Math.sin(th*11+k)*jitter*.5, rr2=rad+n-k*R*0.012;
+      var px=Math.cos(th)*rr2, py=Math.sin(th)*rr2; if(j===0) bctx.moveTo(px,py); else bctx.lineTo(px,py); }
+    bctx.strokeStyle=colors.ink; bctx.globalAlpha=0.55-k*0.17; bctx.lineWidth=Math.max(1,R*(0.012-k*0.003)); bctx.stroke();
+  }
+  bctx.globalAlpha=1;
+  // track and progress around cycle
+  var seq=info.seq, totalDur=seq[0]+seq[1]+seq[2], before=0; for(var q=0;q<state.phaseIdx;q++) before+=seq[q];
+  var prog = (state.running||state.elapsed>0) ? (before+seq[state.phaseIdx]*info.p)/totalDur : 0;
+  var tr=R*0.9;
+  bctx.beginPath(); bctx.arc(0,0,tr,0,Math.PI*2); bctx.strokeStyle=colors.rule; bctx.lineWidth=Math.max(1,R*0.004); bctx.stroke();
+  // phase ticks
+  var acc=0; for(var z=0;z<3;z++){ var a0=-Math.PI/2+acc/totalDur*Math.PI*2; bctx.beginPath(); bctx.arc(Math.cos(a0)*tr,Math.sin(a0)*tr,R*0.008,0,Math.PI*2); bctx.fillStyle=colors.dai; bctx.fill(); acc+=seq[z]; }
+  if(prog>0){ bctx.beginPath(); bctx.arc(0,0,tr,-Math.PI/2,-Math.PI/2+prog*Math.PI*2); bctx.strokeStyle=colors.dai; bctx.lineWidth=Math.max(1.5,R*0.008); bctx.lineCap="round"; bctx.stroke(); }
+  var ad=-Math.PI/2+prog*Math.PI*2; bctx.beginPath(); bctx.arc(Math.cos(ad)*tr,Math.sin(ad)*tr,R*0.022,0,Math.PI*2); bctx.fillStyle=colors.zhu; bctx.fill();
+  bctx.restore();
+}
+
+function updatePhaseText(now){
+  if(!state.running && state.elapsed===0){ $("phaseWord").textContent=t("ready"); $("phaseNum").textContent=t("ready_n"); return; }
+  var key=["inhale","hold","exhale"][state.phaseIdx]; $("phaseWord").textContent=t(key);
+  var info=phaseInfo(now||performance.now()), left=Math.max(0,Math.ceil(info.seq[state.phaseIdx]*(1-info.p)));
+  $("phaseNum").textContent = state.running ? String(left) : t("pause");
+}
+function fmt(ms){ var s=Math.floor(ms/1000), m=Math.floor(s/60); s=s%60; return (m<10?"0":"")+m+":"+(s<10?"0":"")+s; }
+function stats(){ $("statTime").textContent=fmt(state.elapsed); $("statRounds").textContent=state.rounds; $("statTotal").textContent=total; }
+
+function loop(now){
+  if(state.running){
+    state.elapsed += now - state.lastTick; state.lastTick=now;
+    var seq=RHYTHMS[state.rh];
+    if(now-state.phaseStart >= seq[state.phaseIdx]*1000){
+      state.phaseStart += seq[state.phaseIdx]*1000;
+      state.phaseIdx = (state.phaseIdx+1)%3;
+      if(state.phaseIdx===0){ state.rounds++; total++; LS.set("total",total); }
+      cue(state.phaseIdx);
+    }
+    updatePhaseText(now); stats();
+  }
+  draw(now); requestAnimationFrame(loop);
+}
+function start(){
+  var now=performance.now();
+  if(state.running){ state.running=false; state.pausedP=phaseInfo(now).p; state.pausedAt=now; }
+  else {
+    if(state.elapsed===0){ state.phaseIdx=0; state.phaseStart=now; cue(0); }
+    else { state.phaseStart += now-state.pausedAt; }
+    state.lastTick=now; state.running=true; if(state.sound) ac();
+  }
+  syncButtons(); updatePhaseText(now);
+}
+function reset(){ state.running=false; state.elapsed=0; state.rounds=0; state.phaseIdx=0; state.pausedP=0; syncButtons(); updatePhaseText(); stats(); }
+
+/* ---------- daily thought ---------- */
+function todayIndex(){ var d=new Date(); var days=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000); return ((days%Q.length)+Q.length)%Q.length; }
+function chapterLabel(q){ return state.lang==="en" ? ("Tao Te Ching · Chapter "+q.n) : (state.lang==="ja" ? ("『道徳経』第"+q.c+"章") : ("《道德经》第"+q.c+"章")); }
+function transOf(q){ return state.lang==="en"?q.en:(state.lang==="ja"?q.ja:q.bh); }
+function renderQuote(){
+  var q=Q[state.qi]; var isToday = state.qi===todayIndex();
+  $("qMeta").textContent = (isToday ? t("card_head")+" · " : "") + chapterLabel(q);
+  $("qText").textContent=q.zh; $("qTrans").textContent=transOf(q);
+  $("qAlt").textContent = state.lang==="zh" ? q.en : (state.lang==="ja" ? q.en : q.bh);
+  drawCard($("cardCanvas"));
+}
+
+/* card drawing at 2x: logical 540 x 675 -> 1080 x 1350 */
+function rng(seed){ var x=seed*9301+49297; return function(){ x=(x*9301+49297)%233280; return x/233280; }; }
+function tokens(text){ return text.match(/[\u3000-\u303f\u3040-\u30ff\u3400-\u9fff\uff00-\uffef]|[^\s\u3000-\u303f\u3040-\u30ff\u3400-\u9fff\uff00-\uffef]+|\s+/g)||[]; }
+var NOSTART="，。；：、！？」』）,.;:!?)》";
+function wrap(ctx,text,maxW){
+  var tk=tokens(text), lines=[], line="";
+  for(var i=0;i<tk.length;i++){
+    var tok=tk[i], test=line+tok;
+    if(ctx.measureText(test).width>maxW && line.trim()!==""){
+      if(NOSTART.indexOf(tok)>=0){ line=test; continue; }
+      lines.push(line.replace(/\s+$/,"")); line=tok.replace(/^\s+/,"");
+    } else line=test;
+  }
+  if(line.trim()!=="") lines.push(line.replace(/\s+$/,""));
+  return lines;
+}
+function serif(px,weight){ var fam=getComputedStyle(document.documentElement).getPropertyValue("--serif"); return (weight||"400")+" "+px+"px "+fam; }
+function drawCard(cv){
+  var S=2, W=540, H=675, P=PAPERS[state.paper], q=Q[state.qi], ctx=cv.getContext("2d");
+  cv.width=W*S; cv.height=H*S; ctx.setTransform(S,0,0,S,0,0);
+  // paper
+  var bg=ctx.createLinearGradient(0,0,W,H); bg.addColorStop(0,P.bg); bg.addColorStop(1,P.bg2); ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+  var r=rng(q.n*7+state.paper.length);
+  ctx.strokeStyle=P.fiber; ctx.lineWidth=0.6;
+  for(var i=0;i<260;i++){ var x=r()*W,y=r()*H,l=4+r()*18,a=r()*Math.PI; ctx.beginPath(); ctx.moveTo(x,y); ctx.quadraticCurveTo(x+Math.cos(a)*l*.5+r()*3,y+Math.sin(a)*l*.5,x+Math.cos(a)*l,y+Math.sin(a)*l); ctx.stroke(); }
+  // ink wash bloom
+  for(var k=0;k<5;k++){ var bx=W*0.78+(r()-.5)*90, by=H*0.2+(r()-.5)*90, br=90+r()*120; var g=ctx.createRadialGradient(bx,by,4,bx,by,br);
+    g.addColorStop(0,"rgba("+P.wash+",0.10)"); g.addColorStop(1,"rgba("+P.wash+",0)"); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(bx,by,br,0,Math.PI*2); ctx.fill(); }
+  // enso
+  ctx.save(); ctx.translate(W*0.78,H*0.2); ctx.strokeStyle=P.ink; ctx.lineCap="round";
+  for(var e=0;e<3;e++){ ctx.globalAlpha=0.16-e*0.04; ctx.lineWidth=7-e*2; ctx.beginPath(); ctx.arc(e*1.5,-e,58+e*2,-0.4+e*0.08,Math.PI*1.72-e*0.1); ctx.stroke(); }
+  ctx.restore(); ctx.globalAlpha=1;
+  var M=48;
+  // header
+  ctx.fillStyle=P.muted; ctx.font="500 12px "+getComputedStyle(document.body).fontFamily; ctx.textBaseline="alphabetic";
+  var head=(state.qi===todayIndex()? t("card_head") : t("card_head_r"));
+  ctx.fillText(head.toUpperCase(), M, 72);
+  var d=new Date(), ds=d.getFullYear()+"."+(d.getMonth()+1<10?"0":"")+(d.getMonth()+1)+"."+(d.getDate()<10?"0":"")+d.getDate();
+  ctx.fillText(ds, M, 92);
+  ctx.strokeStyle=P.zhu; ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(M,108); ctx.lineTo(M+28,108); ctx.stroke();
+  // measure content block, then center it between header and footer
+  var size = q.zh.length>18 ? 30 : 36; ctx.font=serif(size,"500");
+  var lines=wrap(ctx,q.zh,W-M*2-10);
+  var ts=17; ctx.font=serif(ts,"400"); var tl=wrap(ctx,transOf(q),W-M*2);
+  var altText = state.lang==="en" ? q.bh : q.en; var as=13; ctx.font=serif(as,"400"); var al=wrap(ctx,altText,W-M*2);
+  var blockH = lines.length*size*1.62 + 50 + tl.length*ts*1.75 + 18 + al.length*as*1.7;
+  var top=130, bottom=H-110, y = top + Math.max(0,(bottom-top-blockH)/2) + size;
+  ctx.fillStyle=P.ink; ctx.font=serif(size,"500");
+  for(var li=0;li<lines.length;li++){ ctx.fillText(lines[li],M,y); y+=size*1.62; }
+  y+=6; ctx.fillStyle=P.sub; ctx.font=serif(14,"400"); ctx.fillText("—— "+chapterLabel(q),M,y); y+=44;
+  ctx.fillStyle=P.ink; ctx.globalAlpha=0.86; ctx.font=serif(ts,"400");
+  for(var tI=0;tI<tl.length;tI++){ ctx.fillText(tl[tI],M,y); y+=ts*1.75; }
+  ctx.globalAlpha=1; y+=18; ctx.fillStyle=P.muted; ctx.font=serif(as,"400");
+  for(var aI=0;aI<al.length;aI++){ ctx.fillText(al[aI],M,y); y+=as*1.7; }
+  // footer rule
+  var fy=H-72; ctx.strokeStyle=P.ink; ctx.globalAlpha=0.15; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(M,fy-22); ctx.lineTo(W-M,fy-22); ctx.stroke(); ctx.globalAlpha=1;
+  ctx.fillStyle=P.ink; ctx.font=serif(18,"600"); ctx.fillText("道生一",M,fy+4);
+  ctx.fillStyle=P.muted; ctx.font="400 11px "+getComputedStyle(document.body).fontFamily; ctx.fillText(t("card_foot"),M,fy+26);
+  // seal stamp
+  var sx=W-M-46, sy=fy-14; ctx.save(); ctx.translate(sx+23,sy+23); ctx.rotate(-0.04); ctx.translate(-23,-23);
+  ctx.fillStyle=P.zhu; ctx.globalAlpha=0.92; roundRect(ctx,0,0,46,46,4); ctx.fill();
+  ctx.globalAlpha=1; ctx.fillStyle=P.bg; ctx.font=serif(15,"700"); ctx.textAlign="center";
+  ctx.fillText("道",23,20); ctx.fillText("生一",23,38); ctx.textAlign="left";
+  // seal texture
+  var rr=rng(q.n+3); ctx.fillStyle=P.zhu; for(var sp=0;sp<40;sp++){ ctx.globalAlpha=0.5; ctx.fillRect(rr()*46,rr()*46,1,1); }
+  ctx.restore(); ctx.globalAlpha=1;
+}
+function roundRect(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function exportPNG(){
+  var cv=document.createElement("canvas"); drawCard(cv);
+  var name="daoshengyi-ch"+Q[state.qi].n+"-"+state.paper+"-"+state.lang+".png";
+  var done=function(url){ var a=document.createElement("a"); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); $("toast").classList.add("show"); };
+  if(cv.toBlob){ cv.toBlob(function(b){ if(!b){ done(cv.toDataURL("image/png")); return; } var u=URL.createObjectURL(b); done(u); setTimeout(function(){URL.revokeObjectURL(u);},4000); },"image/png"); }
+  else done(cv.toDataURL("image/png"));
+}
+
+/* ---------- wiring ---------- */
+document.querySelectorAll("#langSeg button").forEach(function(b){ b.addEventListener("click",function(){ applyLang(b.getAttribute("data-lang")); }); });
+$("themeBtn").addEventListener("click",function(){ applyTheme(state.theme==="paper"?"ink":"paper"); });
+document.querySelectorAll("#rhythms .rh").forEach(function(b){ b.addEventListener("click",function(){
+  state.rh=b.getAttribute("data-rh"); document.querySelectorAll("#rhythms .rh").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");}); reset(); }); });
+$("startBtn").addEventListener("click",start);
+$("resetBtn").addEventListener("click",reset);
+$("soundBtn").addEventListener("click",function(){ state.sound=!state.sound; LS.set("sound",state.sound); if(state.sound){ ac(); bowl(220,0.12); } syncButtons(); });
+$("todayBtn").addEventListener("click",function(){ state.qi=todayIndex(); renderQuote(); });
+$("shuffleBtn").addEventListener("click",function(){ var n=state.qi; while(n===state.qi) n=Math.floor(Math.random()*Q.length); state.qi=n; renderQuote(); });
+document.querySelectorAll("#papers .pp").forEach(function(b){ b.addEventListener("click",function(){
+  state.paper=b.getAttribute("data-paper"); document.querySelectorAll("#papers .pp").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");}); drawCard($("cardCanvas")); }); });
+$("exportBtn").addEventListener("click",exportPNG);
+window.addEventListener("resize",sizeCanvas);
+document.addEventListener("keydown",function(e){ if(e.code==="Space" && e.target===document.body){ e.preventDefault(); start(); } });
+
+/* ---------- init ---------- */
+var navLang=(navigator.language||"zh").toLowerCase();
+var initLang=LS.get("lang", navLang.indexOf("ja")===0?"ja":(navLang.indexOf("zh")===0?"zh":"en"));
+var initTheme=LS.get("theme", (window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"ink":"paper");
+state.qi=todayIndex();
+applyTheme(initTheme); applyLang(initLang); sizeCanvas(); stats();
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ drawCard($("cardCanvas")); });
+requestAnimationFrame(function(n){ state.lastTick=n; loop(n); });
+})();
+</script>
+</body>
+</html>
